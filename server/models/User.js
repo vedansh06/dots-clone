@@ -2,16 +2,16 @@ import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema(
   {
-    name: { type: String, required: true, trim: true, maxlength: 50 },
+    name: { type: String, required: true, trim: true, maxlength: 100 },
     email: {
       type: String,
       required: true,
-      trim: true,
       unique: true,
+      trim: true,
       lowercase: true,
-      maxlength: 50,
+      maxlength: 200,
     },
-    password: { type: String, required: true, minlength: 8 },
+    passwordHash: { type: String, required: true },
   },
   { timestamps: true },
 );
