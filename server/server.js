@@ -7,6 +7,7 @@ import { connectDB } from "./config/db.js";
 import authRouter from "./routes/authRoutes.js";
 import botRouter from "./routes/botRoutes.js";
 import fileRouter from "./routes/fileRoutes.js";
+import taskRouter from "./routes/taskRoutes.js";
 
 const app = express();
 
@@ -18,6 +19,7 @@ app.get("/", (_req, res) => res.send("Server is Live"));
 app.use("/api/auth", authRouter);
 app.use("/api/auth", botRouter);
 app.use("/api/files", fileRouter);
+app.use("/api/task", taskRouter);
 
 app.use(errorHandler);
 
