@@ -8,6 +8,7 @@ import authRouter from "./routes/authRoutes.js";
 import botRouter from "./routes/botRoutes.js";
 import fileRouter from "./routes/fileRoutes.js";
 import taskRouter from "./routes/taskRoutes.js";
+import chatRouter from "./routes/chatRoutes.js";
 
 const app = express();
 
@@ -17,9 +18,10 @@ app.use(express.json());
 
 app.get("/", (_req, res) => res.send("Server is Live"));
 app.use("/api/auth", authRouter);
-app.use("/api/auth", botRouter);
+app.use("/api/bots", botRouter);
 app.use("/api/files", fileRouter);
-app.use("/api/task", taskRouter);
+app.use("/api/tasks", taskRouter);
+app.use("/api/chat", chatRouter);
 
 app.use(errorHandler);
 
